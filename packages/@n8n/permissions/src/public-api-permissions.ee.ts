@@ -1,4 +1,10 @@
-import { isApiKeyScope, type ApiKeyScope, type AuthPrincipal, type GlobalRole } from './types.ee';
+import {
+	isApiKeyScope,
+	type ApiKeyScope,
+	type AuthPrincipal,
+	type GlobalRole,
+	type Scope,
+} from './types.ee';
 
 export const OWNER_API_KEY_SCOPES: ApiKeyScope[] = [
 	'user:read',
@@ -39,6 +45,11 @@ export const OWNER_API_KEY_SCOPES: ApiKeyScope[] = [
 	'credential:create',
 	'credential:move',
 	'credential:delete',
+	'dataTableRow:create',
+	'dataTableRow:read',
+	'dataTableRow:update',
+	'dataTableRow:delete',
+	'dataTableRow:upsert',
 ];
 
 export const ADMIN_API_KEY_SCOPES: ApiKeyScope[] = OWNER_API_KEY_SCOPES;
@@ -65,6 +76,11 @@ export const MEMBER_API_KEY_SCOPES: ApiKeyScope[] = [
 	'credential:create',
 	'credential:move',
 	'credential:delete',
+	'dataTableRow:create',
+	'dataTableRow:read',
+	'dataTableRow:update',
+	'dataTableRow:delete',
+	'dataTableRow:upsert',
 ];
 
 export const CHAT_USER_API_KEY_SCOPES: ApiKeyScope[] = [];
@@ -109,8 +125,7 @@ export const getApiKeyScopesForRole = (user: AuthPrincipal) => {
 
 	return [
 		...new Set(
-			user.role.scopes
-				.map((scope) => scope.slug)
+			(user.role.scopes.map((scope) => scope.slug) as Array<Scope | ApiKeyScope>)
 				.concat(API_KEY_SCOPES_FOR_IMPLICIT_PERSONAL_PROJECT)
 				.filter(isApiKeyScope),
 		),
